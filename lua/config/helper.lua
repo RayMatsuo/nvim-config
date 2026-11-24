@@ -79,4 +79,12 @@ function M.ResetCursorBG()
     vim.cmd(string.format("hi Cursor guibg=%s guifg=%s", bg, fg))
 end
 
+function M.LoadHL()
+    local hl = vim.api.nvim_set_hl
+    local entries = require("config.highlights")
+    for hlName, value in ipairs(entries) do
+        hl(0, hlName, value)
+    end
+end
+
 return M

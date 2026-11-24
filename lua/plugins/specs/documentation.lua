@@ -83,8 +83,8 @@ return {
             -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand'.
             -- E.g. "BufReadPre " .. vim.fn.expand "~" .. "/my-vault/*.md"
             -- refer to `:h file-pattern` for more examples
-            "BufReadPre C:/Users/matsu/docs/notes/*.md",
-            "BufNewFile C:/Users/matsu/docs/notes/*.md",
+            "BufReadPre C:/Users/matsu/Documents/Obsidian/notes/*.md",
+            "BufNewFile C:/Users/matsu/Documents/Obsidian/notes/*.md",
         },
         dependencies = {
             -- Required.
@@ -109,37 +109,6 @@ return {
             }
         },
         enabled = true
-    },
-
-    {
-        "lucaSartore/fastspell.nvim",
-        -- automatically run the installation script on windows and linux)
-        -- if this doesn't work for some reason, you can
-        build = function()
-            local base_path = vim.fn.stdpath("data") .. "/lazy/fastspell.nvim"
-            local cmd = base_path .. "/lua/scripts/install." .. (vim.fn.has("win32") and "cmd" or "sh")
-            vim.system({ cmd })
-        end,
-
-        config = function()
-            local fastspell = require("fastspell")
-
-            -- call setup to initialize fastspell
-            fastspell.setup({
-                cspell_json_file_path = vim.fn.stdpath("config") .. "/spell/cspell.json"
-            })
-
-            -- decide when to run the spell checking (see :help events for full list)
-            vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
-                callback = function(_)
-                    local buffer = vim.api.nvim_get_current_buf()
-                    local first_line = 0
-                    local last_line = vim.api.nvim_buf_line_count(buffer)
-                    fastspell.sendSpellCheckRequest(first_line, last_line)
-                end,
-            })
-        end,
-        enabled = false
     },
     {
         "jjuchara/obsidian-tasks.nvim",
@@ -171,6 +140,7 @@ return {
             -- Install the Tree-sitter parser:
             -- :TSInstall mermaid
         end,
+        enabled = false
     },
     {
         "OXY2DEV/markview.nvim",

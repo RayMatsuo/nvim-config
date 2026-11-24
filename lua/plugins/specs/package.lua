@@ -1,24 +1,29 @@
 return {
-  {
-    "rachartier/tiny-inline-diagnostic.nvim",
-    event = { "BufReadPost", "BufNewFile" },
-    priority = 1000,
-    config = function ()
-      require("tiny-inline-diagnostic").setup({
-        options = {
-          multilines = {
-            enable = true
-          },
-          add_messages = {
-            display_count = true
-          },
-          show_source = {
-            enabled = true
-          },
-          show_all_diags_on_cursorline = true
-        }
-      })
-      vim.diagnostic.config({ virtual_text = false }) -- Disable Neovim's default virtual text diagnostics
-    end
-  }
+    {
+        "williamboman/mason.nvim",
+        cmd = { "Mason", "MasonInstall", "MasonInstallAll", "MasonUpdate" },
+        opts = function()
+            return require "plugins.configs.mason"
+        end,
+        config = function(_, opts)
+            -- dofile(vim.g.base46_cache .. "mason")
+            require("mason").setup(opts)
+
+            vim.api.nvim_create_user_command("MasonInstallAll", function()
+                if opts.ensure_installed and #opts.ensure_installed > 0 then
+                    vim.cmd("MasonInstall " .. table.concat(opts.ensure_installed, " "))
+                end
+            end, {}
+            )
+
+            vim.g.mason_binaries_list = opts.ensure_installed
+        end
+    },
+    {
+        "nvim-treesitter/nvim-treesitter",
+        event = { "BufReadPost", "BufNewFile" },
+        cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },
+        build = ":TSUpdate | TSInstallAll",
+        lazy = false
+    }
 }

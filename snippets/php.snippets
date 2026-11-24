@@ -26,4 +26,21 @@ snippet timeJapanese
   H時i分s秒
 
 snippet daysinmonth
-    \$days = date('t', mktime(0, 0, 0, \$month, 1, \$year));
+    \$days = date('t', mktime(0, 0, 0, \$month, 1, \$year))
+
+snippet ignore_error
+    /**@phpstan-ignore-next-line*/
+
+snippet ignore-next-line
+    /**@phpstan-ignore-next-line*/
+
+snippet ignore_next_line
+    /**@phpstan-ignore-next-line*/
+snippet public-function
+    /**
+     *
+     * @return void
+     * */
+    public function ${1:name}(${2}){
+        ${3}
+    }

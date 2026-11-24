@@ -390,7 +390,7 @@ ins_right {
         if string.len(msg) > 0 then
           msg = msg .. "|"
         end
-        msg = msg .. string.sub(client.name, 0, 4)
+        msg = msg .. string.sub(client.name, 0, 10)
         count = count + 1
       end
     end

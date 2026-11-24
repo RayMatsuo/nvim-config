@@ -10,5 +10,7 @@ vim.cmd "set title"
 vim.cmd "filetype plugin on"
 vim.cmd "se cole=2"
 vim.cmd "se linebreak"
-
+vim.cmd "set spelllang=en_us"
+vim.cmd "se spell"
+-- vim.g.vim_markdown_edit_url_in = 'tab'
 return M

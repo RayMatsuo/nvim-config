@@ -39,33 +39,36 @@ return {
                         ["BlinkCmpMenuSelection"] = { bg = "#9D37AD" },
                         ["LeapLabel"] = { bg = "#9D37AD", fg = "#ffffff" },
                         ["RenderMarkdownCodeInline"] = { bg = "#5B1966", fg = "#ffffff" },
+                        ["RenderMarkdownH1"] = { bg = "#5B1966", fg = "#ffffff" },
+                        ["@inline"] = { fg = "#ffffff" },
+                        ["@markup.raw"] = { fg = "#ffffff" },
 
                     }
                 end
             }
 
-            vim.cmd.colorscheme 'fluoromachine'
+            -- vim.cmd.colorscheme 'fluoromachine'
         end,
         enabled = true
     },
-    {
-        "propet/colorscheme-persist.nvim",
-        lazy = false,  -- Required: Load on startup to set the colorscheme
-        config = true, -- Required: call setup() function
-        dependencies = {
-            "nvim-telescope/telescope.nvim"
-        },
-        keys = {
-            {
-                "<leader>sc", -- Or your preferred keymap
-                function()
-                    require("colorscheme-persist").picker()
-                end,
-                mode = "n",
-                desc = "Choose colorscheme"
-            }
-        }
-    },
+    -- {
+    --     "propet/colorscheme-persist.nvim",
+    --     lazy = false,  -- Required: Load on startup to set the colorscheme
+    --     config = true, -- Required: call setup() function
+    --     dependencies = {
+    --         "nvim-telescope/telescope.nvim"
+    --     },
+    --     keys = {
+    --         {
+    --             "<leader>sc", -- Or your preferred keymap
+    --             function()
+    --                 require("colorscheme-persist").picker()
+    --             end,
+    --             mode = "n",
+    --             desc = "Choose colorscheme"
+    --         }
+    --     }
+    -- },
     --- NOTE: Below unused
     {
         'thedenisnikulin/vim-cyberpunk',
@@ -128,6 +131,10 @@ return {
         "uga-rosa/ccc.nvim",
         config = function()
             return require("plugins.configs.ccc")
+        end,
+
+        init = function()
+            require "config.utils".load_usercommands("ccc")
         end,
         event = "VeryLazy"
     }

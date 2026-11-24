@@ -80,6 +80,9 @@ return {
         config = function()
             require "plugins.configs.easypick"
         end,
+        init = function()
+            require "config.utils".load_usercommands("easypick")
+        end,
         cmd = "Easypick"
     },
     {

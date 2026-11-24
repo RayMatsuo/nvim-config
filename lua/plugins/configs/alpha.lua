@@ -44,13 +44,11 @@ local alpha_c = function()
     math.randomseed(os.clock())
 
     -- Load map templates
-    require "plugins.configs.flags"
     -- Randomization table
-    local flag_list = { TRANS, TRANS_SHORT, TRANSBIAN, TRANSBIAN_DIAGONAL, TRANSBIAN_DIAGONAL_SHORT, TRANSBIAN_SHORT }
     local pixel_list = { "■", "●", "█" }
 
     -- Random picking
-    local color_map = flag_list[math.random(1, #flag_list)]
+    local color_map = require "plugins.configs.flags".GetRandomFlag()
     local pixel = pixel_list[math.random(1, #pixel_list)]
 
 
@@ -69,14 +67,7 @@ local alpha_c = function()
 
     local header = {}
     for _, line in ipairs(color_map) do
-        local header_line = [[]]
-        for i = 1, #line do
-            if line:sub(i, i) ~= " " then
-                header_line = header_line .. pixel
-            else
-                header_line = header_line .. " "
-            end
-        end
+        local header_line = line:gsub("%S", pixel)
         table.insert(header, header_line)
     end
 
@@ -97,11 +88,6 @@ local alpha_c = function()
     table.insert(colorized, hl_add)
 
     dashboard.section.header.opts = { hl = colorized, position = "center" }
-
-    --[[ local function toNotify(msg, render)
-    local base = "<Cmd>lua vim.notify('%s',nil,{render='%s'}) <CR>"
-    return string.format(base, msg, render)
-  end ]]
     dashboard.section.buttons.val = {
         dashboard.button("petpet", "🐈 Pet the cat", "<Cmd>Pet<CR>"),
         dashboard.button("scritchies", "🐱 Scritch the cat", "<Cmd>Scritchies<CR>"),
@@ -117,9 +103,9 @@ local alpha_c = function()
     end
 
     alpha.setup(dashboard.config)
-    if vim.fn.expand "%" == "" then
-        vim.cmd "Alpha"
-    end
+    -- if vim.fn.expand "%" == "" then
+    --     vim.cmd "Alpha"
+    -- end
 end
 
 alpha_c()

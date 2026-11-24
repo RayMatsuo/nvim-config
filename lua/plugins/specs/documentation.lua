@@ -41,11 +41,11 @@ return {
     },
     {
         "MeanderingProgrammer/render-markdown.nvim",
-        dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
+        dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
         ft = "markdown",
         opts = function()
             return require "plugins.configs.render_markdown"
-        end
+        end,
     },
     {
         "kkoomen/vim-doge",
@@ -164,12 +164,28 @@ return {
     {
         "kevalin/mermaid.nvim",
         dependencies = { "nvim-treesitter/nvim-treesitter" },
-        ft={"markdown"},
+        ft = { "markdown" },
         config = function()
             require("mermaid").setup()
 
             -- Install the Tree-sitter parser:
             -- :TSInstall mermaid
         end,
+    },
+    {
+        "OXY2DEV/markview.nvim",
+        lazy = false,
+        config = function()
+            require("plugins.configs.markview")
+        end,
+        init = function()
+            vim.api.nvim_set_hl(0, "MarkviewCheckboxUnChecked", { fg = "#ffffff" })
+            vim.api.nvim_set_hl(0, "MarkviewCheckboxChecked", { fg = "#61e1fe" })
+            vim.api.nvim_set_hl(0, "@markup.list.checked", { fg = "#61e1fe" })
+            vim.api.nvim_set_hl(0, "MarkviewHeading2", { fg = "#ff7ac0" })
+            vim.api.nvim_set_hl(0, "MarkviewHeading3", { fg = "#f445ff" })
+            vim.api.nvim_set_hl(0, "MarkviewHyperlink", { fg = "#90deff" })
+        end,
+        enabled = false
     }
 }

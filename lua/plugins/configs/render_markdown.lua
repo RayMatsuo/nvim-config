@@ -1,4 +1,7 @@
 return {
+    restart_highlighter = true,
+    enabled = true,
+
     anti_conceal = {
         enabled = true,
         disabled_modes = { "n" },
@@ -7,7 +10,7 @@ return {
             code_background = true,
             indent = true,
             bullet = true,
-               dash=true
+            dash = true
         },
     },
     bullet = {

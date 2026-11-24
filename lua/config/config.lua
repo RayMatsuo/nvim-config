@@ -14,5 +14,6 @@ M.plugins = ""                                    -- path i.e "custom.plugins", 
 M.lazy_nvim = require "plugins.configs.lazy_nvim" -- config for lazy.nvim startup options
 
 M.mappings = require "config.mappings"
+M.usercommands = require "config.usercommands"
 
 return M

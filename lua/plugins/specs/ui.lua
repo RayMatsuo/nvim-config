@@ -27,6 +27,7 @@ return {
     priority = 1000,
     config = function ()
       require "plugins.configs.alpha"
+      require "config.utils".load_usercommands("alpha")
     end
   },
   {

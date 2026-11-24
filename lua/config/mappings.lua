@@ -36,6 +36,7 @@ M.general = {
         },
         ["<C-x>"] = { "<Cmd>BufferClose<CR>" },
         ["<C-a><C-x>"] = { "<Cmd>BufferClose!<CR>" },
+        ["<A-x>"] = { "<cmd>BufferCloseAllButCurrent<Cr>" },
         ["<Leader>mo"] = { "<cmd>mod<Cr>" },
         ["<Leader>xx"] = {
             function()
@@ -54,7 +55,6 @@ M.general = {
                 vim.cmd(":se cole=" .. cole)
             end
         },
-        ["<A-x>"] = { "<cmd>BufferCloseAllButCurrent<Cr>" },
         ["<Leader>w"] = {
             function()
                 if wrap == true then
@@ -96,9 +96,22 @@ M.general = {
             end
         },
 
-        ["zg"] = { "<Cmd>AddWordUnderCursor<Cr>", },
         ["<S-left>"] = { "<cmd>15winc ><CR>", "Resize split" },
         ["<S-right>"] = { "<cmd>15winc <<CR>", "Resize split" },
+        -- ["ga"] = {
+        --     function()
+        --         local target = vim.fn.expand('<cfile>')
+        --         vim.notify(target)
+        --         local linkName = target:match("[^(%.%/)].*.md")
+        --         local bufName = vim.api.nvim_buf_get_name(0)
+        --         local bufDir = bufName:match("^.*%/")
+        --         if linkName ~= nil and bufDir ~= nil then
+        --             vim.cmd("e " .. bufDir .. linkName)
+        --         else
+        --             vim.ui.open(target)
+        --         end
+        --     end
+        -- }
     },
     t = {
         ["<C-x>"] = { vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true), "Escape terminal mode" }

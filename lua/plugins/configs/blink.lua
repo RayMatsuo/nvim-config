@@ -72,6 +72,7 @@ return {
         default = {
             'lsp',
             'snippets',
+            'spell',
             'buffer',
             'path',
             -- "lazydev",
@@ -94,6 +95,31 @@ return {
                 opts = {
                     friendly_snippets = true -- default
                 }
+            },
+            spell = {
+                name = 'Spell',
+                module = 'blink-cmp-spell',
+                opts = {
+                    -- EXAMPLE: Only enable source in `@spell` captures, and disable it
+                    -- in `@nospell` captures.
+                    enable_in_context = function()
+                        local curpos = vim.api.nvim_win_get_cursor(0)
+                        local captures = vim.treesitter.get_captures_at_pos(
+                            0,
+                            curpos[1] - 1,
+                            curpos[2] - 1
+                        )
+                        local in_spell_capture = false
+                        for _, cap in ipairs(captures) do
+                            if cap.capture == 'spell' then
+                                in_spell_capture = true
+                            elseif cap.capture == 'nospell' then
+                                return false
+                            end
+                        end
+                        return in_spell_capture
+                    end,
+                },
             }
         }
     },
@@ -119,14 +145,20 @@ return {
             ghost_text = { enabled = false }
         }
     },
-    fuzzy = {
-        sorts = {
-            'score',
-            'exact',
-            'sort_text',
-
-            -- 'label',
-            -- 'kind',
-        }
-    }
+    -- fuzzy = {
+    --     sorts = {
+    --         function(a, b)
+    --             local sort = require('blink.cmp.fuzzy.sort')
+    --             if a.source_id == 'spell' and b.source_id == 'spell' then
+    --                 return sort.label(a, b)
+    --             end
+    --         end,
+    --         'score',
+    --         'exact',
+    --         'sort_text',
+    --
+    --         -- 'label',
+    --         -- 'kind',
+    --     }
+    -- }
 }

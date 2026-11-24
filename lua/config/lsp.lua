@@ -1,5 +1,4 @@
 local servers = {
-    "codebook",
     "cssls",
     "golangci_lint_ls",
     "gopls",
@@ -11,10 +10,11 @@ local servers = {
     "stylelint_lsp",
     "tailwindcss",
     "ts_ls",
+    "tombi",
 }
 
 local dir = vim.fn.stdpath("config") .. "/lua/config/"
-require("config.helper").ls(dir .. "lsp", function(fname, name)
+require("config.helper").ls(dir .. "lsp", function(fname, _)
     local mod, _ = loadfile(fname)
     if mod then
         mod()

@@ -15,5 +15,6 @@ return {
     ["no-neck-pain"] = { text = 'No neck pain' },
     Aerial = { text = 'Aerial' }
   },
-  insert_at_end = true
+  insert_at_end = true,
+  focus_on_close="right"
 }

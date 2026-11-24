@@ -157,6 +157,7 @@ return {
             'rafamadriz/friendly-snippets',
             "onsails/lspkind.nvim",
             "L3MON4D3/LuaSnip",
+            'ribru17/blink-cmp-spell',
             -- "folke/lazydev.nvim"
         },
         build = function()
@@ -197,7 +198,7 @@ return {
     },
     {
         "mfussenegger/nvim-lint",
-        init = function()
+        config = function()
             require "plugins.configs.lint"
         end,
         event = { "BufReadPre", "BufNewFile" },
@@ -209,5 +210,6 @@ return {
             require "plugins.configs.ale"
         end,
         event = { "BufReadPre", "BufNewFile" },
+        enabled = true
     }
 }

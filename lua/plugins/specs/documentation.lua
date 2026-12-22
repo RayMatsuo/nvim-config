@@ -129,6 +129,7 @@ return {
                 create = "<leader>ta",
             },
         },
+        enabled=false
     },
     {
         "kevalin/mermaid.nvim",

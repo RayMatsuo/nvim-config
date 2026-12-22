@@ -8,7 +8,7 @@ return {
             "onsails/lspkind.nvim",
             "L3MON4D3/LuaSnip",
             'ribru17/blink-cmp-spell',
-            'saghen/blink.compat'
+            -- 'saghen/blink.compat'
             -- "folke/lazydev.nvim"
         },
         build = function()
@@ -52,14 +52,17 @@ return {
         },
         config = function()
             require "plugins.configs.luasnip"
-        end
+        end,
+
+        event = "User FilePost",
     },
     {
         'saghen/blink.compat',
         -- use v2.* for blink.cmp v1.*
         version = '2.*',
         -- make sure to set opts so that lazy.nvim calls blink.compat's setup
-        opts = {}
+        opts = {},
+        enabled = false
     },
     {
         "folke/lazydev.nvim",

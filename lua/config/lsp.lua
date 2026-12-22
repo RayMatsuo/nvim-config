@@ -11,6 +11,7 @@ local servers = {
     "tailwindcss",
     "ts_ls",
     "tombi",
+    "sqls",
 }
 
 local dir = vim.fn.stdpath("config") .. "/lua/config/"

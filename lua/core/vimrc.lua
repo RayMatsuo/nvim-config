@@ -10,7 +10,9 @@ vim.cmd "set title"
 vim.cmd "filetype plugin on"
 vim.cmd "se cole=2"
 vim.cmd "se linebreak"
-vim.cmd "set spelllang=en_us"
+vim.cmd "set spelllang=en_us,cjk"
 vim.cmd "se spell"
+vim.cmd "se spelloptions=noplainbuffer,camel"
 -- vim.g.vim_markdown_edit_url_in = 'tab'
+-- vim.diagnostic.config().update_in_insert=true
 return M

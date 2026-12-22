@@ -42,6 +42,7 @@ return {
                         ["RenderMarkdownH1"] = { bg = "#5B1966", fg = "#ffffff" },
                         ["@inline"] = { fg = "#ffffff" },
                         ["@markup.raw"] = { fg = "#ffffff" },
+                        ["@markup.strikethrough"] = { fg = "#ffffff", strikethrough = true},
 
                     }
                 end

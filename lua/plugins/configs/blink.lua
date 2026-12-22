@@ -143,22 +143,23 @@ return {
         },
         completion = {
             ghost_text = { enabled = false }
-        }
+        },
+
     },
-    -- fuzzy = {
-    --     sorts = {
-    --         function(a, b)
-    --             local sort = require('blink.cmp.fuzzy.sort')
-    --             if a.source_id == 'spell' and b.source_id == 'spell' then
-    --                 return sort.label(a, b)
-    --             end
-    --         end,
-    --         'score',
-    --         'exact',
-    --         'sort_text',
-    --
-    --         -- 'label',
-    --         -- 'kind',
-    --     }
-    -- }
+    fuzzy = {
+        sorts = {
+            -- function(a, b)
+            --     local sort = require('blink.cmp.fuzzy.sort')
+            --     if a.source_id == 'spell' and b.source_id == 'spell' then
+            --         return sort.label(a, b)
+            --     end
+            -- end,
+            'score',
+            -- 'kind',
+            -- 'sort_text',
+
+            'label',
+            'exact',
+        }
+    }
 }

@@ -4,7 +4,8 @@ return {
         ft = "go",
         config = function()
             require("gotests").setup()
-        end
+        end,
+        enabled = false
     },
     {
         "nvim-neotest/neotest",
@@ -22,5 +23,6 @@ return {
         init = function()
             require "config.utils".load_usercommands("neotest")
         end,
+        enabled = false
     }
 }

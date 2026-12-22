@@ -23,6 +23,7 @@ M.general = {
         ["<C-l>"] = { "<C-w>l", "Window right" },
         ["<C-j>"] = { "`", "Jump to mark" },
         ["<C-k>"] = { "m", "Create mark" },
+        ["<A-x>"] = { "<cmd>BufferCloseAllButCurrent<Cr>" },
         ["<C-c>"] = { "<cmd> %y+ <CR>", "Copy whole file" },
         ["<leader>n"] = { "<cmd> set nu! <CR>", "Toggle line number" },
         ["<leader>rn"] = { "<cmd> set rnu! <CR>", "Toggle relative number" },
@@ -36,7 +37,6 @@ M.general = {
         },
         ["<C-x>"] = { "<Cmd>BufferClose<CR>" },
         ["<C-a><C-x>"] = { "<Cmd>BufferClose!<CR>" },
-        ["<A-x>"] = { "<cmd>BufferCloseAllButCurrent<Cr>" },
         ["<Leader>mo"] = { "<cmd>mod<Cr>" },
         ["<Leader>xx"] = {
             function()
@@ -85,6 +85,8 @@ M.general = {
         -- cycle through buffers
         ["<tab>"] = { "<Cmd>BufferNext<CR>" },
         ["<S-tab>"] = { "<Cmd>BufferPrevious<CR>" },
+        ["<S-l>"] = { "<Cmd>BufferMoveNext<CR>" },
+        ["<S-h>"] = { "<Cmd>BufferMovePrevious<CR>" },
         ["gD"] = { "<cmd>lua vim.lsp.buf.declaration()<CR>" },
         ["gd"] = { "<cmd>lua vim.lsp.buf.definition()<CR>" },
 
@@ -112,6 +114,10 @@ M.general = {
         --         end
         --     end
         -- }
+        ["<C-q>"] = { function()
+            local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+            vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+        end }
     },
     t = {
         ["<C-x>"] = { vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true), "Escape terminal mode" }
